@@ -36,7 +36,7 @@ QtObject {
 		readonly property color urgent: Theme.red
 		readonly property color focused: Theme.blue
 		readonly property color focusedCol: Theme.fg3
-		readonly property color unfocused: Theme.bg3
+		readonly property color unfocused: Theme.bg4
 	}
 
 	readonly property var workspace: QtObject {
@@ -45,7 +45,7 @@ QtObject {
 		readonly property color urgent: Theme.red
 		readonly property color focused: Theme.blue
 		readonly property color unfocused: Theme.fg3
-		readonly property color empty: Theme.bg2
+		readonly property color empty: Theme.bg4
 	}
 
 	readonly property var volume: QtObject {

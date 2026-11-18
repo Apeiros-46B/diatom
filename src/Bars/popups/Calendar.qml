@@ -241,9 +241,9 @@ PopupWindow {
 				Repeater {
 					model: [
 						{ city: "Vancouver", offset: -7 },
-						{ city: "Toronto", offset: -4 },
-						{ city: "Berlin", offset: 2 },
-						{ city: "Beijing", offset: 8 }
+						{ city: "Berlin", offset: 1 },
+						{ city: "Beijing", offset: 8 },
+						{ city: "Tokyo", offset: 9 }
 					]
 
 					delegate: ColumnLayout {

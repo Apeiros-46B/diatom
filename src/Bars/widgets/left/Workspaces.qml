@@ -25,11 +25,12 @@ Column {
 			width: Style.bar.thickness
 			height: Style.workspace.height
 
-			color: model.isFocused || model.isActive
-				? Style.workspace.focused
-				: model.activeWindowId != 0
-					? Style.workspace.unfocused
-					: Style.workspace.empty
+			color: {
+				if (model.isUrgent) return Style.workspace.urgent
+				if (model.isFocused || model.isActive) return Style.workspace.focused
+				if (model.activeWindowId != 0) return Style.workspace.unfocused
+				return Style.workspace.empty
+			}
 
 			Behavior on color { ColorAnimation { duration: 100 } }
 
