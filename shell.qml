@@ -29,10 +29,11 @@ ShellRoot {
 
 			LeftBar {
 				niri: niriInstance
-				output: root.modelData.name
+				output: root.modelData
 			}
 			RightBar {
 				niri: niriInstance
+				output: root.modelData
 			}
 			TopBar {
 				niri: niriInstance

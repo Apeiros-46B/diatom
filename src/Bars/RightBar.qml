@@ -9,6 +9,9 @@ PanelWindow {
 	id: root
 
 	required property Niri niri
+	required property ShellScreen output
+
+	screen: output
 
 	anchors {
 		right: true

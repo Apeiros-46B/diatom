@@ -12,6 +12,8 @@ PanelWindow {
 	required property Niri niri
 	required property ShellScreen output
 
+	screen: output
+
 	anchors {
 		left: true
 		top: true
