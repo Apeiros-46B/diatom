@@ -121,7 +121,7 @@ PopupWindow {
 							font.bold: dayRoot.isToday || dayRoot.isSelected
 
 							color: {
-								if (dayRoot.isSelected) return Style.bg;
+								if (dayRoot.isSelected) return Style.calendarPopup.selectedDayFg;
 								if (dayRoot.isToday) return Style.accent;
 								if (dayRoot.isCurrentMonth) return Style.fg;
 								return Style.fgSubtle; // spilled days

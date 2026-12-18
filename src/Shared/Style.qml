@@ -6,7 +6,7 @@ import NixTheme
 QtObject {
 	id: root
 
-	readonly property color bg: Theme.bg0
+	readonly property color bg: Theme.low1
 	readonly property color fg: Theme.fg0
 	readonly property color fgSubtle: Theme.fg3
 	readonly property color bgPopup: Theme.bg1
@@ -14,6 +14,10 @@ QtObject {
 	readonly property color bgRaised: Theme.bg3
 	readonly property color accent: Theme.blue
 	readonly property color bgAccent: Theme.bgBlue
+
+	readonly property url themeLut: Theme.dark
+		? Qt.resolvedUrl("../Bars/popups/shaders/everforest_lut.png")
+		: Qt.resolvedUrl("../Bars/popups/shaders/elysium_lut.png")
 
 	readonly property var lengths: QtObject {
 		readonly property int tiny: 2
@@ -35,8 +39,8 @@ QtObject {
 		readonly property int width: root.workspace.height * 2
 		readonly property color urgent: Theme.red
 		readonly property color focused: Theme.blue
-		readonly property color focusedCol: Theme.fg3
-		readonly property color unfocused: Theme.bg4
+		readonly property color focusedCol: Theme.dark ? Theme.fg3 : Theme.bg0
+		readonly property color unfocused: Theme.low2
 	}
 
 	readonly property var workspace: QtObject {
@@ -44,8 +48,8 @@ QtObject {
 		readonly property int height: root.lengths.small * 5
 		readonly property color urgent: Theme.red
 		readonly property color focused: Theme.blue
-		readonly property color unfocused: Theme.fg3
-		readonly property color empty: Theme.bg4
+		readonly property color unfocused: Theme.dark ? Theme.fg3 : Theme.bg0
+		readonly property color empty: Theme.low2
 	}
 
 	readonly property var volume: QtObject {
@@ -59,9 +63,7 @@ QtObject {
 		readonly property int buttonSize: root.lengths.medium
 		readonly property int barThickness: root.lengths.mini
 		readonly property int albumArtSize: root.lengths.huge
-		readonly property real bgArtOpacity: 0.2
-		readonly property color bgArtDark: root.bgPopup
-		readonly property color bgArtLight: root.fgSubtle
+		readonly property real bgArtOpacity: Theme.dark ? 0.2 : 0.1
 		readonly property color progressFill: Theme.blue
 		readonly property color progressTrack: 'transparent'
 	}
@@ -70,17 +72,18 @@ QtObject {
 		readonly property int spacing: root.lengths.tiny
 		readonly property int spacingBig: root.lengths.tiny * 5
 		readonly property int barHeight: root.lengths.small * 3
-		readonly property color fill: Theme.fg3
-		readonly property color track: Theme.bg2
+		readonly property color fill: Theme.dark ? Theme.fg3 : Theme.bg0
+		readonly property color track: Theme.dark ? Theme.bg2 : Theme.low2
 	}
 
 	readonly property var calendarPopup: QtObject {
 		readonly property int headerFontPx: 24
 		readonly property int worldClockHeight: 64
+		readonly property color selectedDayFg: Theme.bg0
 	}
 
 	readonly property var genericSlider: QtObject {
 		readonly property color fill: Theme.blue
-		readonly property color track: Theme.bg2
+		readonly property color track: Theme.dark ? Theme.bg2 : Theme.bg0
 	}
 }

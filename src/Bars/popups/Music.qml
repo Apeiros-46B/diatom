@@ -22,10 +22,9 @@ PopupWindow {
 
 	property string preferredPlayer: "io.github.quodlibet.QuodLibet"
 
-	// TODO: parameterize by theme
 	Image {
 		id: lutTexture
-		source: "./shaders/everforest_lut.png"
+		source: Style.themeLut
 		asynchronous: false // dont use async for shader resources
 		visible: false
 		smooth: false // prevent bleeding between discontinuous LUT slices

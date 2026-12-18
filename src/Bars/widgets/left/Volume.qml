@@ -23,6 +23,7 @@ Rectangle {
 		vertical: true
 		value: root.volume
 		fillColor: root.muted ? Style.volume.fillMuted : Style.volume.fill
+		trackColor: Style.volume.track
 
 		onMoved: value => {
 			if (root.activeSink && root.activeSink.audio) {
