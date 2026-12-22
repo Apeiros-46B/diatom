@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Niri
 
-import Shared
+import Style
 import "./widgets"
 
 PanelWindow {
@@ -11,11 +11,19 @@ PanelWindow {
 	required property Niri niri
 	required property ShellScreen output
 
+	screen: output
+
 	anchors {
-		bottom: true
+		top: true
 		left: true
 		right: true
 	}
 	implicitHeight: Style.bar.thickness
 	color: Style.bg
+
+	Minimap {
+		anchors.left: parent.left
+		niri: root.niri
+		output: root.output
+	}
 }

@@ -2,7 +2,8 @@ import QtQuick
 import Quickshell
 import Niri
 
-import Shared
+import Style
+import Widgets
 import "./widgets"
 import "./popups"
 

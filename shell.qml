@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Niri
 
-import Bars
+import Shell
 
 ShellRoot {
 	Niri {
@@ -20,25 +20,7 @@ ShellRoot {
 		}
 	}
 
-	Variants {
-		model: Quickshell.screens
-
-		Scope {
-			id: root
-			property ShellScreen modelData
-
-			LeftBar {
-				niri: niriInstance
-				output: root.modelData
-			}
-			RightBar {
-				niri: niriInstance
-				output: root.modelData
-			}
-			TopBar {
-				niri: niriInstance
-				output: root.modelData
-			}
-		}
+	Bars {
+		niri: niriInstance
 	}
 }

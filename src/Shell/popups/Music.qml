@@ -1,13 +1,13 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Mpris
 
-import Shared
+import Style
+import Widgets
 
 PopupWindow {
 	id: root
@@ -263,7 +263,7 @@ PopupWindow {
 			property variant source: bgArtProcessed
 			property variant lut: lutTexture
 
-			fragmentShader: "./shaders/image_lut.frag.qsb"
+			fragmentShader: Style.lutShader
 		}
 		// }}}
 
@@ -308,7 +308,7 @@ PopupWindow {
 
 						property variant lut: lutTexture
 
-						fragmentShader: "./shaders/image_lut.frag.qsb"
+						fragmentShader: Style.lutShader
 					}
 				}
 

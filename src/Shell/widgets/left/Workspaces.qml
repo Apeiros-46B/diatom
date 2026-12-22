@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Niri
 
-import Shared
+import Style
 
 Column {
 	id: root

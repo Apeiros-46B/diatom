@@ -15,9 +15,10 @@ QtObject {
 	readonly property color accent: Theme.blue
 	readonly property color bgAccent: Theme.bgBlue
 
+	readonly property url lutShader: Qt.resolvedUrl("shaders/image_lut.frag.qsb")
 	readonly property url themeLut: Theme.dark
-		? Qt.resolvedUrl("../Bars/popups/shaders/everforest_lut.png")
-		: Qt.resolvedUrl("../Bars/popups/shaders/elysium_lut.png")
+		? Qt.resolvedUrl("shaders/everforest_lut.png")
+		: Qt.resolvedUrl("shaders/elysium_lut.png")
 
 	readonly property var lengths: QtObject {
 		readonly property int tiny: 2
@@ -28,11 +29,13 @@ QtObject {
 	}
 
 	readonly property var bar: QtObject {
-		// TODO: rename to thickness
 		readonly property int thickness: root.lengths.small
+		readonly property int innerSpacing: root.lengths.tiny
+		readonly property int adjacentSpacing: root.lengths.small
 		readonly property int popupGap: thickness + root.lengths.small
 	}
 
+	// {{{ top bar
 	readonly property var minimap: QtObject {
 		readonly property int spacingOuter: root.workspace.spacing
 		readonly property int spacingInner: root.workspace.spacing / 2
@@ -42,7 +45,9 @@ QtObject {
 		readonly property color focusedCol: Theme.dark ? Theme.fg3 : Theme.bg0
 		readonly property color unfocused: Theme.low2
 	}
+	// }}}
 
+	// {{{ left bar
 	readonly property var workspace: QtObject {
 		readonly property int spacing: root.lengths.tiny
 		readonly property int height: root.lengths.small * 5
@@ -56,7 +61,7 @@ QtObject {
 		readonly property int height: root.bar.thickness * 25
 		readonly property color fill: Theme.green
 		readonly property color fillMuted: Theme.fg3
-		readonly property color track: Theme.bg2
+		readonly property color track: Theme.bg5
 	}
 
 	readonly property var musicPopup: QtObject {
@@ -65,7 +70,7 @@ QtObject {
 		readonly property int albumArtSize: root.lengths.huge
 		readonly property real bgArtOpacity: Theme.dark ? 0.2 : 0.1
 		readonly property color progressFill: Theme.blue
-		readonly property color progressTrack: 'transparent'
+		readonly property color progressTrack: Qt.alpha(Theme.blue, 0.1)
 	}
 
 	readonly property var clock: QtObject {
@@ -81,9 +86,22 @@ QtObject {
 		readonly property int worldClockHeight: 64
 		readonly property color selectedDayFg: Theme.bg0
 	}
+	// }}}
 
+	// {{{ right bar
+	readonly property var brightness: QtObject {
+		readonly property int halfHeight: root.bar.thickness * 8
+		readonly property color fillBrightness: Theme.bg0
+		readonly property color fillTemperature: Theme.yellow
+		readonly property color fillTemperatureNeutral: Theme.bg0
+		readonly property color track: Theme.low1
+	}
+	// }}}
+
+	// {{{ reusable components
 	readonly property var genericSlider: QtObject {
 		readonly property color fill: Theme.blue
-		readonly property color track: Theme.dark ? Theme.bg2 : Theme.bg0
+		readonly property color track: Theme.dark ? Theme.bg2 : Theme.bg5
 	}
+	// }}}
 }

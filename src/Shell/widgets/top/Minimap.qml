@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import Niri
 
-import Shared
+import Style
 
 Row {
 	id: root

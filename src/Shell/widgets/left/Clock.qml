@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-import Shared
+import Style
 
 Item {
 	id: root

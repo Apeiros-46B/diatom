@@ -1,0 +1,4 @@
+module Models
+
+singleton Brightness 1.0 Brightness.qml
+singleton ColorTemperature 1.0 ColorTemperature.qml

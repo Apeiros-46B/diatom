@@ -5,7 +5,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 
-import Shared
+import Style
 
 PopupWindow {
 	id: root

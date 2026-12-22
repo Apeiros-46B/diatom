@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell.Services.Pipewire
 
-import Shared
+import Style
+import Widgets
 
 Rectangle {
 	id: root

@@ -1,4 +1,6 @@
-module Bars
+module Shell
+
+Bars 1.0 Bars.qml
 LeftBar 1.0 LeftBar.qml
 RightBar 1.0 RightBar.qml
 TopBar 1.0 TopBar.qml

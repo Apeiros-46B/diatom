@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Niri
 
-import Shared
+import Style
 import "./widgets"
 
 PanelWindow {
@@ -20,4 +20,11 @@ PanelWindow {
 	}
 	implicitWidth: Style.bar.thickness
 	color: Style.bg
+
+	Column {
+		anchors.bottom: parent.bottom
+		spacing: Style.bar.adjacentSpacing
+
+		Display {}
+	}
 }

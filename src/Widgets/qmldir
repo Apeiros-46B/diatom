@@ -1,7 +1,5 @@
-module Shared
+module Widgets
 
 ImageButton 1.0 ImageButton.qml
 PopupController 1.0 PopupController.qml
 Slider 1.0 Slider.qml
-
-singleton Style 1.0 Style.qml

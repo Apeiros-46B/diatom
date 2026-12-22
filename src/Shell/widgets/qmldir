@@ -5,3 +5,5 @@ Minimap 1.0 top/Minimap.qml
 Workspaces 1.0 left/Workspaces.qml
 Volume 1.0 left/Volume.qml
 Clock 1.0 left/Clock.qml
+
+Display 1.0 right/Display.qml
