@@ -64,6 +64,7 @@ PopupWindow {
 
 		// {{{ lyric loading
 		function loadLyrics(audioUrl) {
+			lyricTimer.stop();
 			lyricModel.clear();
 			activeLyricIndex = -1;
 
@@ -73,8 +74,10 @@ PopupWindow {
 			xhr.open("GET", audioUrl.substring(0, audioUrl.lastIndexOf(".")) + ".lrc");
 			xhr.onreadystatechange = function() {
 				if (xhr.readyState !== XMLHttpRequest.DONE) return;
+				if (musicRoot.player?.metadata["xesam:url"] !== audioUrl) return;
 				if (xhr.status === 200 || xhr.status === 0) {
 					parseLrc(xhr.responseText);
+					musicRoot.updateCurrentLyric();
 				}
 			}
 			xhr.send();
@@ -159,6 +162,11 @@ PopupWindow {
 			}
 
 			function onPositionChanged() {
+				musicRoot.visualPosition = musicRoot.player.position;
+				musicRoot.updateCurrentLyric();
+			}
+
+			function onRateChanged() {
 				musicRoot.updateCurrentLyric();
 			}
 		}
@@ -166,13 +174,7 @@ PopupWindow {
 		Timer {
 			id: lyricTimer
 			repeat: false
-			onTriggered: {
-				// advance the index and schedule the next line immediately
-				if (musicRoot.activeLyricIndex + 1 < lyricModel.count) {
-					musicRoot.activeLyricIndex++;
-					musicRoot.scheduleNextLyric();
-				}
-			}
+			onTriggered: musicRoot.updateCurrentLyric()
 		}
 
 		function updateCurrentLyric() {
@@ -214,16 +216,13 @@ PopupWindow {
 			if (!player || player.playbackState !== MprisPlaybackState.Playing) return;
 			if (lyricModel.count === 0 || activeLyricIndex + 1 >= lyricModel.count) return;
 
-			const nextTime = lyricModel.get(activeLyricIndex + 1).time;
-			const deltaMs = (nextTime - player.position) * 1000;
+			const rate = player.rate;
+			if (!Number.isFinite(rate) || rate <= 0) return;
 
-			if (deltaMs > 0) {
-				lyricTimer.interval = deltaMs;
-				lyricTimer.start();
-			} else {
-				// fallback if the calculation yields a negative delta
-				updateCurrentLyric();
-			}
+			const nextTime = lyricModel.get(activeLyricIndex + 1).time;
+			const delayMs = (nextTime - player.position) * 1000 / rate;
+			lyricTimer.interval = Math.max(1, Math.ceil(delayMs));
+			lyricTimer.start();
 		}
 		// }}}
 

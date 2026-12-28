@@ -240,7 +240,7 @@ PopupWindow {
 
 				Repeater {
 					model: [
-						{ city: "Vancouver", offset: -7 },
+						{ city: "Toronto", offset: -5 },
 						{ city: "Berlin", offset: 1 },
 						{ city: "Beijing", offset: 8 },
 						{ city: "Tokyo", offset: 9 }
